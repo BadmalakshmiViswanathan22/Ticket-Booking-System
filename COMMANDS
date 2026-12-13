@@ -1,0 +1,43 @@
+COMMANDS TO BE EXECUTED
+STEP 1:
+check:
+python --version
+node --version
+npm --version
+git --version
+docker --version
+STEP 2:
+Create the .env file
+In the project root, create a file named .env.
+Add:
+POSTGRES_DB=event_booking
+POSTGRES_USER=event_user
+POSTGRES_PASSWORD=YourNewLocalPassword123
+STEP 3:
+Start PostgreSQL using Docker
+Make sure Docker Desktop is running.
+docker compose up -d
+Check:
+docker compose ps
+STEP 4:
+Start the backend
+Open a new PowerShell terminal:
+cd C:\Users\event-ticket-booking\backend
+Create a virtual environment:
+python -m venv .venv
+Activate it:
+.\.venv\Scripts\Activate.ps1
+Install dependencies:
+pip install -r requirements.txt
+Run database migrations:
+python -m alembic upgrade head
+Start FastAPI:
+uvicorn app.main:app --reload
+STEP 5:
+Start the frontend
+Open another PowerShell terminal:
+cd C:\Users\event-ticket-booking\frontend
+Install frontend dependencies:
+npm install
+Start React:
+npm run dev
